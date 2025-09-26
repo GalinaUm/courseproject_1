@@ -40,7 +40,18 @@ def get_last_four(input_string:str) -> str:
     return "None"
 
 
+def get_cashback(total_spent: float) -> float:
+    """
+    Функция для расчёта кэшбэка
+    """
+    return round((total_spent / 100), 2)
 
+
+
+
+
+
+def get_top_transactions() -> list[dict]:
 
 
 
