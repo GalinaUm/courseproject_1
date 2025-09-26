@@ -30,7 +30,22 @@ def read_transactions_xlsx(file_path: str) -> list[dict]:
     xlsx_data = pd.read_excel(file_path)
     return xlsx_data.to_dict(orient="records")
 
-pprint(read_transactions_xlsx("../data/operations.xlsx"))
+
+def get_last_four(input_string:str) -> str:
+    """
+    Возвращает последние 4 цифры номера
+    """
+    if input_string:
+        return input_string[-4:]
+    return "None"
+
+
+
+
+
+
+
+# pprint(read_transactions_xlsx("../data/operations.xlsx"))
 
 
 
