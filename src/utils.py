@@ -47,16 +47,24 @@ def get_cashback(total_spent: float) -> float:
     return round((total_spent / 100), 2)
 
 
+def get_top_transactions(transactions: list[dict]) -> list[dict]:
+    transaction_data = sorted(transactions, key=lambda x: abs(x["Сумма платежа"]), reverse=True)[:5]
+    result = []
 
+    for index, transaction in enumerate(transaction_data, 1):
+        transaction_info = dict(
+            data=transaction['Дата платежа'],
+            amount=transaction['Сумма платежа'],
+            category=transaction['Категория'],
+            description=transaction['Описание']
+        )
 
+        result.append(transaction_info)
+    return result
 
+data = read_transactions_xlsx("../data/operations.xlsx")
 
-def get_top_transactions() -> list[dict]:
-
-
-
-
-# pprint(read_transactions_xlsx("../data/operations.xlsx"))
+pprint(get_top_transactions(data))
 
 
 
