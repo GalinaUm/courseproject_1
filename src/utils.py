@@ -47,6 +47,22 @@ def get_cashback(total_spent: float) -> float:
     return round((total_spent / 100), 2)
 
 
+def filter_by_state(data: list[dict], state: str = "OK") -> list[dict]:
+    """
+    Фильтрует список словарей по значению ключа 'state'.
+    """
+    if not data:
+        raise ValueError("Пустой список")
+
+    new_data = list()
+
+    for item in data:
+        if item.get("Статус") == state:
+            new_data.append(item)
+
+    return new_data
+
+
 def get_top_transactions(transactions: list[dict]) -> list[dict]:
     transaction_data = sorted(transactions, key=lambda x: abs(x["Сумма платежа"]), reverse=True)[:5]
     result = []
@@ -56,15 +72,18 @@ def get_top_transactions(transactions: list[dict]) -> list[dict]:
             data=transaction['Дата платежа'],
             amount=transaction['Сумма платежа'],
             category=transaction['Категория'],
-            description=transaction['Описание']
+            description=transaction['Описание'],
+            datatime=transaction['Дата операции'],
+            status=transaction['Статус']
         )
 
         result.append(transaction_info)
     return result
 
-data = read_transactions_xlsx("../data/operations.xlsx")
+data_temp = read_transactions_xlsx("../data/operations.xlsx")
+filter_date = filter_by_state(data_temp)
 
-pprint(get_top_transactions(data))
+pprint(get_top_transactions(filter_date))
 
 
 
