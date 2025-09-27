@@ -23,7 +23,7 @@ logger.addHandler(file_handler)
 load_dotenv("../.env")
 
 API_KEY_FOR_CURRENT_EXCHANGE_RATE = os.getenv("API_KEY_FOR_CURRENT_EXCHANGE_RATE")
-API_KEY_ALPHA_VANTAGE = os.getenv("API_KEY_ALPHA_VANTAGE")
+API_KEY_FOR_ALPHA_VANTAGE = os.getenv("API_KEY_FOR_ALPHA_VANTAGE")
 
 
 def get_greeting(now_hour: int) -> str:
@@ -201,7 +201,7 @@ def get_stock(stocks: list) -> list:
         params = {
             "function": "GLOBAL_QUOTE",
             "symbol": stock,
-            "apikey": API_KEY_ALPHA_VANTAGE
+            "apikey": API_KEY_FOR_ALPHA_VANTAGE
         }
 
         response = requests.get(url, params=params)
