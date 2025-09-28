@@ -10,7 +10,7 @@ data = read_transactions_xlsx("../data/operations.xlsx")
 df = pd.DataFrame(data)
 
 
-print(spending_by_category(df, "Супермаркеты", "2020-09-12 16:15:15"))
+print(spending_by_category(df, "Переводы", "2021-09-12 16:15:15"))
 
 
 
