@@ -1,7 +1,9 @@
 import json
 from datetime import datetime
+from pprint import pprint
 from typing import Any, Dict
 
+from src.reports import log
 from src.utils import (
     filter_by_date,
     filter_by_state,
@@ -15,7 +17,7 @@ from src.utils import (
     read_transactions_xlsx,
 )
 
-
+@log("../data/operations.xlsx")
 def main_page(date_string: str) -> str:
     """
     Возвращает информацию для главной страницы
