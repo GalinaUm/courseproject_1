@@ -28,7 +28,7 @@ API_KEY_FOR_ALPHA_VANTAGE = os.getenv("API_KEY_FOR_ALPHA_VANTAGE")
 
 def get_greeting(now_hour: int) -> str:
     """
-    Возвращает приветсвие в зависимости от текущего времени
+    Возвращает приветствие в зависимости от текущего времени
     """
     message = ""
 
