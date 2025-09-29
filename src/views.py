@@ -1,23 +1,11 @@
 import json
 from datetime import datetime
-from pprint import pprint
 from typing import Any, Dict
 
-from src.reports import log
-from src.utils import (
-    filter_by_date,
-    filter_by_state,
-    get_card_infos,
-    get_current_exchange_rate,
-    get_date,
-    get_greeting,
-    get_stock,
-    get_top_transactions,
-    load_json_data,
-    read_transactions_xlsx,
-)
+from src.utils import (filter_by_date, filter_by_state, get_card_infos, get_current_exchange_rate, get_date,
+                       get_greeting, get_stock, get_top_transactions, load_json_data, read_transactions_xlsx)
 
-@log("../data/operations.xlsx")
+
 def main_page(date_string: str) -> str:
     """
     Возвращает информацию для главной страницы
@@ -40,7 +28,6 @@ def main_page(date_string: str) -> str:
     user_stocks = user_settings.get("user_stocks", [])
 
     now_hour = datetime.now().hour
-
     data: Dict[str, Any] = {
         "greeting": get_greeting(now_hour),
         "cards": get_card_infos(filtered_transactions),
@@ -48,8 +35,5 @@ def main_page(date_string: str) -> str:
         "currency_rates": get_current_exchange_rate(user_currencies),
         "stock_prices": get_stock(user_stocks),
     }
-
     result = json.dumps(data, ensure_ascii=False, indent=2)
     return result
-
-pprint(main_page("23.11.2019"))

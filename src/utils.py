@@ -28,7 +28,7 @@ API_KEY_FOR_ALPHA_VANTAGE = os.getenv("API_KEY_FOR_ALPHA_VANTAGE")
 
 def get_greeting(now_hour: int) -> str:
     """
-    Возвращает приветствие в зависимости от текущего времени
+    Возвращает приветсвие в зависимости от текущего времени
     """
     message = ""
 
@@ -198,12 +198,7 @@ def get_stock(stocks: list) -> list:
 
     result = []
     for stock in stocks:
-        params = {
-            "function": "GLOBAL_QUOTE",
-            "symbol": stock,
-            "apikey": API_KEY_FOR_ALPHA_VANTAGE
-        }
-
+        params = {"function": "GLOBAL_QUOTE", "symbol": stock, "apikey": API_KEY_FOR_ALPHA_VANTAGE}
         response = requests.get(url, params=params)
 
         global_quote = response.json().get("Global Quote")
